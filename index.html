@@ -15,8 +15,13 @@
         <div class="titlebar">
             <img class="logo" src="Ohm_JWF_Logo.png" alt="Leaves centered in a Ohm symbol logo">
             <h1>Jeremy Finn Portfolio</h1>
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-        <nav>
+        <nav id="main-nav">
             <ul>
                 <li><a href="#">Home</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -100,6 +105,16 @@
     <footer>
          Jeremy Finn &copy; 2026
     </footer>
+    <script>
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mainNav = document.getElementById('main-nav');
+
+        hamburgerBtn.addEventListener('click', function () {
+            const isOpen = mainNav.classList.toggle('nav-open');
+            hamburgerBtn.classList.toggle('active');
+            hamburgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
 </body>
 
 </html>

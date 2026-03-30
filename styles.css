@@ -20,6 +20,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
+  padding: 0 1rem 0 1.75rem;
+  margin: 1.5% 0;
 }
 
 .titlebar img {
@@ -52,16 +55,59 @@ body:not(.dyslexic-font) p {
 
 nav {
   background-color: var(--fin-clr);
-  margin: 2%;
+  margin: 0 auto 1.5rem;
+  width: 600px;
+  border-radius: 8px;
+}
+
+/* Hamburger button - hidden on desktop */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+.hamburger-btn span {
+  width: 2rem;
+  height: 3px;
+  background: var(--text-clr);
+  border-radius: 4px;
+  transition: all 0.3s linear;
+  display: block;
+}
+
+/* Animates to an X when menu is open */
+.hamburger-btn.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+.hamburger-btn.active span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+.hamburger-btn.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
 }
 
 nav ul {
-  overflow: hidden;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
   list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 nav li {
-  float: left;
+  float: center;
   padding: 2%;
 }
 
@@ -221,23 +267,47 @@ footer {
     grid-column: 1;
   }
 
-  nav {
-    display: flex;
-    flex-direction: column;
-  }
-
-  nav a {
-    display: block;
-    padding: 0.25em;
-    font-size: 18px;
-  }
-
   .cta-button {
     padding: 5px 10px;
     font-size: 0.75em;
   }
 
   a:hover {
+    font-size: 18px;
+  }
+}
+
+/* Mobile: hamburger menu */
+@media screen and (max-width: 768px) {
+  .hamburger-btn {
+    display: flex;
+  }
+
+  nav {
+    display: none;
+    width: auto;
+    margin: 0 2% 1rem;
+    border-radius: 8px;
+  }
+
+  nav.nav-open {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    padding: 0.5rem 0;
+    margin: 0;
+  }
+
+  nav li {
+    padding: 0.5rem 1rem;
+    text-align: center;
+    float: none;
+  }
+
+  nav a {
+    display: block;
     font-size: 18px;
   }
 }
